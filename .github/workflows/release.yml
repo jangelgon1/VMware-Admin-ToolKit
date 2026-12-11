@@ -1,0 +1,59 @@
+name: Auto Release Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Empaquetar Toolkit y publicar Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar paquete ZIP con los archivos esenciales
+        shell: pwsh
+        run: |
+          $tagName = $env:GITHUB_REF_NAME
+          $stagingDir = "release_stage"
+          $zipName = "vSphere_Admin_Toolkit_$tagName.zip"
+
+          New-Item -ItemType Directory -Path $stagingDir -Force | Out-Null
+
+          $filesToInclude = @(
+              "vSphere_Admin_Toolkit_v4.ps1",
+              "vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf",
+              "config.example.psd1",
+              "README.md",
+              "LICENSE"
+          )
+
+          foreach ($file in $filesToInclude) {
+              if (Test-Path $file) {
+                  Copy-Item -Path $file -Destination $stagingDir
+                  Write-Host "Incluido en el paquete: $file" -ForegroundColor Green
+              } else {
+                  Write-Warning "Archivo no encontrado (omitido): $file"
+              }
+          }
+
+          Compress-Archive -Path "$stagingDir\*" -DestinationPath $zipName -Force
+          Write-Host "Paquete generado: $zipName" -ForegroundColor Cyan
+
+      - name: Publicar GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "VMware vSphere Admin Toolkit ${{ github.ref_name }}"
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            vSphere_Admin_Toolkit_${{ github.ref_name }}.zip
+            vSphere_Admin_Toolkit_v4.ps1
+            vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf
