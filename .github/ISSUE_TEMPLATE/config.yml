@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guía Rápida Operativa (PDF)
+    url: https://github.com/jangelgon1/VMware-Admin-ToolKit/blob/main/vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf
+    about: Consulta los requisitos, parámetros CLI y comandos de rollback antes de abrir un ticket.
+  - name: Historial de Cambios (CHANGELOG)
+    url: https://github.com/jangelgon1/VMware-Admin-ToolKit/blob/main/CHANGELOG.md
+    about: Revisa las funciones ya implementadas y las mejoras planificadas.

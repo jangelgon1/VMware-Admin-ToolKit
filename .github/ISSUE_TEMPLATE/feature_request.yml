@@ -1,0 +1,46 @@
+name: Solicitud de nueva función (Feature Request)
+description: Propón un nuevo control operativo, métrica o mejora para el Toolkit
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¿Tienes una idea para añadir un nuevo control de salud, validación de mantenimiento o regla de auditoría? Cuéntanos los detalles aquí.
+
+  - type: dropdown
+    id: target-module
+    attributes:
+      label: Módulo relacionado
+      description: ¿Dónde encajaría mejor esta mejora?
+      options:
+        - "[1] Daily Morning Health Check"
+        - "[2] Pre-Maintenance Validation"
+        - "[3] Post-Incident Troubleshooting"
+        - "[4] Security & Compliance Audit"
+        - "[5] Security Auto-Remediation"
+        - Nuevo módulo independiente / CLI
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad o caso de uso
+      description: ¿Qué problema operativo o de auditoría resolvería esta función?
+      placeholder: Necesitamos detectar datastores vSAN con objetos degradados durante la revisión matutina...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta o cmdlets PowerCLI
+      description: Describe cómo debería funcionar la comprobación o si conoces los cmdlets/propiedades de la API de vSphere implicados.
+      render: powershell
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto adicional
+      description: Cualquier otro detalle, formato de salida deseado (HTML, CSV) o referencias a guías de VMware.

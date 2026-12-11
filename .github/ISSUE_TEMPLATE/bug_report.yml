@@ -1,0 +1,65 @@
+name: Reporte de fallo (Bug Report)
+description: Informa de un error o comportamiento inesperado en vSphere Admin Toolkit
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mejorar **VMware vSphere Admin Toolkit**. Por favor, completa los siguientes campos para ayudarnos a reproducir y resolver el problema.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Módulo afectado
+      description: Selecciona en qué módulo o modo de ejecución ocurre el fallo
+      options:
+        - Menú Interactivo / Carga de configuración (config.psd1)
+        - "[1] Daily Morning Health Check (-Modo Daily)"
+        - "[2] Pre-Maintenance Validation (-Modo PreMaintenance)"
+        - "[3] Post-Incident Troubleshooting (-Modo Incident)"
+        - "[4] Security & Compliance Audit (-Modo Audit)"
+        - "[5] Security Auto-Remediation (-Modo Remediate)"
+        - Documentación / GitHub Actions
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: Explica de forma clara qué ha fallado y qué esperabas que ocurriera.
+      placeholder: Al ejecutar el modo Audit, se produce un error al leer el certificado de un host ESXi...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      description: Indica el comando exacto o los pasos seguidos (anonimiza nombres de servidor reales).
+      value: |
+        1. Ejecutar `.Sphere_Admin_Toolkit_v4.ps1 -Modo ...`
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Mensaje de error / Salida de consola
+      description: Pega aquí el mensaje de error exacto de PowerShell (elimina IPs, FQDNs o credenciales reales).
+      render: powershell
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno técnico
+      description: Especifica las versiones utilizadas
+      value: |
+        - **Versión del Toolkit:** v4 (v1.0.0)
+        - **Versión de PowerShell:** (ej. 5.1 o 7.4)
+        - **Versión de VMware PowerCLI:** (ej. 13.2)
+        - **Versión de vCenter / ESXi:** (ej. vSphere 8.0 U2)
+    validations:
+      required: true
