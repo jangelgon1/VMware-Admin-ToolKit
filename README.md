@@ -1,6 +1,7 @@
 # VMware vSphere Admin Toolkit (PowerCLI)
 
-[![PowerShell Syntax & PSScriptAnalyzer](https://github.com/jangelgon1/VMware-Admin-ToolKit/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/jangelgon1/VMware-Admin-ToolKit/actions/workflows/powershell-lint.yml)
+[![PowerShell Syntax & PSScriptAnalyzer](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml)
+[![Latest Release](https://img.shields.io/github/v/release/jangelgon1/vSphere-Admin-Toolkit?label=Release&color=005073)](https://github.com/jangelgon1/vSphere-Admin-Toolkit/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PowerCLI](https://img.shields.io/badge/VMware-PowerCLI-005073.svg)](https://developer.broadcom.com/powercli)
 
@@ -79,9 +80,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Scripts\vSphere_Admi
 | `-DescargarLogs` | `Switch` | En modo `Incident`, descarga los `vm-support` sin confirmación. |
 | `-AplicarCambios` | `Switch` | En modo `Remediate`, aplica cambios reales (omite `Dry-Run`). |
 
-## Documentación adicional
+## Documentación e historial de cambios
 
-Consulta la hoja de referencia rápida en [`vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf`](vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf) para ver el resumen de controles, permisos y comandos de recuperación de emergencia (*rollback*).
+* **Guía Rápida Operativa:** Consulta [`vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf`](vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf) para ver el resumen de controles, permisos y comandos de recuperación de emergencia (*rollback*).
+* **Historial de Versiones:** Consulta [`CHANGELOG.md`](CHANGELOG.md) para revisar las novedades y cambios de cada versión.
 
 ## Licencia
 
