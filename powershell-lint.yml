@@ -1,0 +1,78 @@
+name: PowerShell Syntax & PSScriptAnalyzer
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - '**.ps1'
+      - '**.psd1'
+      - '**.psm1'
+      - '.github/workflows/powershell-lint.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - '**.ps1'
+      - '**.psd1'
+      - '**.psm1'
+  workflow_dispatch:
+
+jobs:
+  lint-powershell:
+    name: Validar sintaxis y PSScriptAnalyzer
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Verificar sintaxis AST de PowerShell
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path . -Include *.ps1, *.psd1, *.psm1 -Recurse
+          $hasSyntaxErrors = $false
+
+          foreach ($file in $files) {
+              $tokens = $null
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+
+              if ($errors.Count -gt 0) {
+                  Write-Host "::error file=$($file.Name)::Errores de sintaxis detectados en $($file.FullName)"
+                  $errors | Format-Table -AutoSize
+                  $hasSyntaxErrors = $true
+              } else {
+                  Write-Host "OK Sintaxis: $($file.Name)" -ForegroundColor Green
+              }
+          }
+
+          if ($hasSyntaxErrors) {
+              exit 1
+          }
+
+      - name: Ejecutar PSScriptAnalyzer (Errores y Advertencias)
+        shell: pwsh
+        run: |
+          $excludeRules = @(
+              'PSAvoidUsingWriteHost',
+              'PSAvoidUsingPlainTextForPassword',
+              'PSUseShouldProcessForStateChangingFunctions'
+          )
+
+          $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity @('Error', 'Warning') -ExcludeRule $excludeRules
+
+          if ($results) {
+              $results | Format-Table -Property Severity, RuleName, ScriptName, Line, Message -AutoSize
+              $errors = $results | Where-Object { $_.Severity -eq 'Error' }
+              if ($errors) {
+                  Write-Host "::error::Se encontraron errores críticos de PSScriptAnalyzer."
+                  exit 1
+              }
+          } else {
+              Write-Host "OK PSScriptAnalyzer: Sin errores ni advertencias." -ForegroundColor Green
+          }

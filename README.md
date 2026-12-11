@@ -1,5 +1,9 @@
 # VMware vSphere Admin Toolkit (PowerCLI)
 
+[![PowerShell Syntax & PSScriptAnalyzer](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PowerCLI](https://img.shields.io/badge/VMware-PowerCLI-005073.svg)](https://developer.broadcom.com/powercli)
+
 Herramienta unificada en PowerShell / VMware PowerCLI para la administración diaria, validación de mantenimientos, diagnóstico post-incidente y auditoría/remediación de seguridad en entornos VMware vCenter y ESXi.
 
 ## Características principales
@@ -74,6 +78,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Scripts\vSphere_Admi
 | `-EnviarCorreo` | `Switch` | Envía el informe HTML resultante por correo electrónico. |
 | `-DescargarLogs` | `Switch` | En modo `Incident`, descarga los `vm-support` sin confirmación. |
 | `-AplicarCambios` | `Switch` | En modo `Remediate`, aplica cambios reales (omite `Dry-Run`). |
+
+## Documentación adicional
+
+Consulta la hoja de referencia rápida en [`vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf`](vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf) para ver el resumen de controles, permisos y comandos de recuperación de emergencia (*rollback*).
 
 ## Licencia
 
