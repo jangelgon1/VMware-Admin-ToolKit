@@ -31,6 +31,7 @@ jobs:
               "vSphere_Admin_Toolkit_v4_Guia_Rapida.pdf",
               "config.example.psd1",
               "README.md",
+              "CHANGELOG.md",
               "LICENSE"
           )
 
