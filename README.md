@@ -1,6 +1,6 @@
 # VMware vSphere Admin Toolkit (PowerCLI)
 
-[![PowerShell Syntax & PSScriptAnalyzer](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/jangelgon1/vSphere-Admin-Toolkit/actions/workflows/powershell-lint.yml)
+[![PowerShell Syntax & PSScriptAnalyzer](https://github.com/jangelgon1/VMware-Admin-ToolKit/actions/workflows/powershell-lint.yml/badge.svg)](https://github.com/jangelgon1/VMware-Admin-ToolKit/actions/workflows/powershell-lint.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PowerCLI](https://img.shields.io/badge/VMware-PowerCLI-005073.svg)](https://developer.broadcom.com/powercli)
 
