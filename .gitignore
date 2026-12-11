@@ -1,0 +1,41 @@
+# ==============================================================================
+# CONFIGURACIÓN REAL Y CREDENCIALES (Nunca subir a GitHub)
+# ==============================================================================
+config.psd1
+*.cred
+*.xml
+*credential*
+*secret*
+*password*
+
+# ==============================================================================
+# INFORMES, LOGS Y PAQUETES GENERADOS POR EL TOOLKIT
+# ==============================================================================
+*.html
+*.csv
+*.log
+*.tgz
+*.zip
+
+# Carpetas de salida y respaldos
+vSphere_Toolkit/
+PreMaintenance_*/
+IncidentReport_*/
+SecurityAudit_*/
+SecurityRemediation_*/
+Backup_Configs/
+CSV_Evidencias/
+Support_Bundles/
+Temp/
+temp/
+
+# ==============================================================================
+# SISTEMA OPERATIVO Y EDITORES
+# ==============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
